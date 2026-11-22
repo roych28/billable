@@ -8,9 +8,9 @@ const POLAR = {
   checkoutUrl: 'https://buy.polar.sh/polar_cl_0e4IP1k5heZr1L5kNRgFrvx6UBOZKe3YW0dlh3oYJn5',
   yearlyCheckoutUrl: 'https://buy.polar.sh/polar_cl_eKMisWMeTtaSu6nnkxAEJbPhLfNpEx1JnA9BL3stAlZ',
 }
-// Pro stays open to everyone until the Polar account can take payments (payout account connected and the
-// account review passed); then PRODUCT = POLAR.
-const PRODUCT = null
+// On since the Polar account can take payments (payout account connected, account review passed 22.11.2026) and a
+// real key went through activate, validate and deactivate. null opens every Pro feature to everyone.
+const PRODUCT = POLAR
 const API = 'https://api.polar.sh/v1/customer-portal/license-keys'
 const RECHECK_MS = 7 * 24 * 60 * 60 * 1000
 const KEY = 'claudeMultiAccount.license'
@@ -57,6 +57,7 @@ function createLicense({ secrets, product = PRODUCT, fetchImpl = fetch, now = ()
   return {
     isLaunch: product === null,
     checkoutUrl: product?.checkoutUrl ?? null,
+    yearlyCheckoutUrl: product?.yearlyCheckoutUrl ?? null,
 
     async isPro() {
       if (product === null) return true

@@ -136,13 +136,19 @@ test('a paid key survives an outage, a rate limit and a broken answer at the wee
   }
 })
 
-test('the shipped build opens Pro to everyone and offers no checkout until Polar can take payments', async () => {
-  const { PRODUCT: shipped } = require('../pro')
-  assert.strictEqual(shipped, null, 'a published Get Pro must not lead to a checkout that cannot take money')
+test('the shipped build sells Pro through Polar: no key is no Pro, and Get Pro opens the monthly and yearly checkouts', async () => {
+  const { PRODUCT: shipped, POLAR } = require('../pro')
+  assert.strictEqual(shipped, POLAR)
   const l = createLicense({ secrets: memorySecrets() })
-  assert.strictEqual(l.isLaunch, true)
-  assert.strictEqual(l.checkoutUrl, null)
-  assert.strictEqual(await l.isPro(), true)
+  assert.strictEqual(l.isLaunch, false)
+  assert.strictEqual(l.checkoutUrl, POLAR.checkoutUrl)
+  assert.strictEqual(l.yearlyCheckoutUrl, POLAR.yearlyCheckoutUrl)
+  assert.strictEqual(await l.isPro(), false)
+  // With Pro open (PRODUCT null) there is nothing to buy.
+  const open = createLicense({ secrets: memorySecrets(), product: null })
+  assert.strictEqual(open.isLaunch, true)
+  assert.strictEqual(open.checkoutUrl, null)
+  assert.strictEqual(await open.isPro(), true)
 })
 
 test('POLAR keeps the Billable Pro organization, benefit and checkout links for when payments open', () => {

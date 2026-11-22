@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.10.0
+
+- **Billable Pro is on sale**, $5 a month or $48 a year through Polar. The full history of the cost report and the CSV export take a license key again; the current and the previous month stay free, and so does everything else. The Pro prompt offers both plans and `Enter license key`.
 
 - **The license check speaks Polar** (polar.sh, the merchant of record) instead of Lemon Squeezy, which closed to new stores. Same behaviour: a key is activated once per machine (up to three), checked again weekly, kept through an outage, a rate limit or a broken answer, and dropped only when Polar says it is not found, revoked, disabled, expired or for another product. A key for another product gives its activation back. Pro stays open to everyone in this build.
 

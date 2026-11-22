@@ -51,7 +51,7 @@ Each shared item becomes a link to the default account's copy. What the account 
 
 ## Pro
 
-Pro adds the full history of the cost report, beyond the current and the previous month, and CSV export for invoices. For now every Pro feature is free for everyone, with no key and no sign-up. A paid Pro may come later; whatever you use today stays yours.
+Pro adds the full history of the cost report, beyond the current and the previous month, and CSV export for invoices. It is $5 a month or $48 a year, sold through [Polar](https://polar.sh) (the merchant of record, so VAT and sales tax are handled): [monthly](https://buy.polar.sh/polar_cl_0e4IP1k5heZr1L5kNRgFrvx6UBOZKe3YW0dlh3oYJn5), [yearly](https://buy.polar.sh/polar_cl_eKMisWMeTtaSu6nnkxAEJbPhLfNpEx1JnA9BL3stAlZ). The license key arrives by email; run `Billable: Enter license key`. One key works on up to three machines. Everything else in Billable stays free, as do the current and the previous month of the report.
 
 ## Getting started
 

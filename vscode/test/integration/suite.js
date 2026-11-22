@@ -466,6 +466,7 @@ function fakeLicense(pro = false) {
   const l = {
     isLaunch: false,
     checkoutUrl: 'https://example.test/buy',
+    yearlyCheckoutUrl: 'https://example.test/buy-yearly',
     activated: [],
     isPro: async () => pro,
     activate: async (key, instance) => {
@@ -537,7 +538,7 @@ check('without Pro the current month is free, the CSV export asks for a key, and
     save.restore()
   }
   assert.ok(info.seen[1][0].includes('CSV export for invoices is part of Billable Pro'), info.seen[1][0])
-  assert.deepStrictEqual(info.seen[1].slice(1), ['Get Pro', 'Enter license key'])
+  assert.deepStrictEqual(info.seen[1].slice(1), ['Get Pro: $5 a month', 'Get Pro: $48 a year', 'Enter license key'])
   assert.strictEqual(license.activated.length, 1)
   assert.ok(license.activated[0].instance.endsWith('(VS Code)'), license.activated[0].instance)
   assert.ok(fs.existsSync(csvPath), 'the CSV is saved right after the activation')
