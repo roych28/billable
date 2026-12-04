@@ -35,12 +35,14 @@ function writeRules(rules) {
   fs.writeFileSync(path.join(base, 'folders'), rules.map(([f, a]) => `${f}\t${a}`).join('\n') + '\n')
 }
 
+// --no-session-persistence: a check run must not land in the person's conversation list. The handoff check still
+// works, since the plugin's note carries the last request's text, not only the transcript path.
 function session(folder, prompt) {
   const env = { ...process.env, CLAUDE_MULTI_ACCOUNT_HOME: base }
   delete env.CLAUDE_CONFIG_DIR
   delete env.CLAUDE_CODE_ENTRYPOINT
   delete env.CLAUDECODE
-  const out = execFileSync(CMA, ['exec', 'claude', '-p', prompt, '--model', MODEL, '--output-format', 'json'], {
+  const out = execFileSync(CMA, ['exec', 'claude', '-p', prompt, '--model', MODEL, '--output-format', 'json', '--no-session-persistence'], {
     cwd: folder,
     env,
     encoding: 'utf8',
@@ -77,7 +79,8 @@ for (const a of signedIn) {
   check(dir === a.dir, `launcher: ${a.name}'s folder resolves to ${a.dir}`, dir || 'nothing')
   try {
     const s = session(folders[a.name], 'Reply with the single word OK.')
-    check(/ok/i.test(s.result), `${a.name}: the session answered`, s.result.slice(0, 60))
+    // Any text counts: a CLAUDE.md that asks for another language turns "OK" into a word in that language.
+    check(s.result.trim() !== '', `${a.name}: the session answered`, s.result.slice(0, 60))
     check(s.status?.account?.name === a.name, `${a.name}: the plugin reports the session on ${a.name}`, s.status?.account?.name ?? 'no status file')
     check(s.status?.account?.email === a.email, `${a.name}: signed in as ${a.email}`, s.status?.account?.email ?? 'none')
     const usd = s.ledger.length === 1 ? JSON.parse(fs.readFileSync(path.join(base, 'ledger', s.ledger[0]), 'utf8')).usd : 0
