@@ -856,14 +856,17 @@ function activate(context) {
   }
 
   async function askForPro(feature) {
-    const buy = 'Get Pro'
+    const buy = 'Get Pro: $5 a month'
+    const buyYear = 'Get Pro: $48 a year'
     const enter = 'Enter license key'
     const answer = await vscode.window.showInformationMessage(
-      `${feature} is part of Billable Pro.`,
+      `${feature} is part of Billable Pro. The key arrives by email; enter it here and the report opens.`,
       ...(license.checkoutUrl ? [buy] : []),
+      ...(license.yearlyCheckoutUrl ? [buyYear] : []),
       enter,
     )
     if (answer === buy) await vscode.env.openExternal(vscode.Uri.parse(license.checkoutUrl))
+    if (answer === buyYear) await vscode.env.openExternal(vscode.Uri.parse(license.yearlyCheckoutUrl))
     // Once the key is in, the report the user asked for opens without asking again.
     if (answer === enter) return enterLicense()
     return false
